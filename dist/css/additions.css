@@ -1,0 +1,17 @@
+/* additions.css — Hotaru v2 移植版增量样式【自开发修改·2026-12-31·v0 主题无此内容：
+   暗色切换钮、登录横幅、离线行置灰、页脚对齐（v0 依赖面板全局 bootstrap/字体，移植版自带所需最小集）】 */
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, "Microsoft Yahei", "Hiragino Sans GB", sans-serif;
+  min-height: 100vh;
+}
+#dark-toggle { user-select: none; }
+.text-success { color: #5cb85c; font-weight: bold; }
+.text-danger { color: #d9534f; font-weight: bold; }
+tr.is-offline { opacity: .55; }
+#login-required[hidden] { display: none; }
+body.dark #login-required { background-color: #212f36; border-color: #456; }
+body.dark #login-required p { color: #aaa; }
+body.dark #login-required a.btn { color: #fff; }
+body.dark #dark-toggle { background-color: #111; border-color: #66757a; color: #fbb142; }
+body.dark .container a { color: #9cd; }
+#footer-count { opacity: .8; }
