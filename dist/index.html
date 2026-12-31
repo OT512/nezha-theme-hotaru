@@ -1,43 +1,85 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>estate 监控</title>
-<link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23263236'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23fbb142' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/core.css?v20261231">
-<link rel="stylesheet" href="css/main.css?v20261231">
-<link rel="stylesheet" href="css/darkmode.css?v20261231">
-<link rel="stylesheet" href="css/additions.css?v20261231">
-</head>
-<body>
-<div class="container">
-  <div class="page-section">
-    <h2 style="margin-bottom:.4em"><span id="site-name">estate 监控</span>
-      <button id="dark-toggle" type="button" style="float:right;padding:.35em 1em;border-radius:4px;border:1px solid #66757a;background:#263236;color:#aaa;cursor:pointer">☾ 暗色</button>
-    </h2>
-    <p style="margin-bottom:1em"><a href="/dashboard">管理后台</a> · <span id="footer-count"></span></p>
 
-    <div id="login-required" hidden style="padding:2em;background:#fff;border:1px solid #ccc;border-radius:4px">
-      <p>当前站点已开启强制登录，登录后即可加载监控数据。</p>
-      <p><a class="btn btn-primary" style="display:inline-block;padding:.5em 1.8em;background:#337ab7;color:#fff;border-radius:4px" href="/dashboard">登录</a></p>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>estate 监控</title>
+    <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23263236'/%3E%3Ctext x='16' y='22' font-size='16' text-anchor='middle' fill='%23fbb142' font-family='sans-serif'%3EH%3C/text%3E%3C/svg%3E">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.staticfile.org/semantic-ui/2.4.1/semantic.min.css">
+    <link rel="stylesheet" type="text/css" href="https://cdn.staticfile.org/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/core.css?v0212" type="text/css">
+    <link rel="stylesheet" href="css/main.css?v0212" type="text/css">
+    <link rel="stylesheet" href="css/darkmode.css?v0212" type="text/css">
+    <link rel="stylesheet" href="css/additions.css?v0212" type="text/css">
+
+    <script src="https://cdn.staticfile.org/sweetalert2/11.4.4/sweetalert2.all.min.js"></script>
+</head>
+
+<body>
+    <section class="hotaru-cover">
+        <div class="container" style="text-align: center;">
+            <h1 style="line-height: 8rem;">
+                <strong id="site-name">estate 监控</strong>
+            </h1>
+            <button id="dark-toggle" type="button" style="padding:.35em 1em;border-radius:4px;border:1px solid #66757a;background:#263236;color:#aaa;cursor:pointer">☾ 暗色</button>
+        </div>
+    </section>
+
+    <div id="app">
+        <div class="container">
+            <div id="login-required" hidden style="padding:2em;margin-bottom:2em;background:#fff;border:1px solid #ccc;border-radius:4px">
+                <p>当前站点已开启强制登录，登录后即可加载监控数据。<a href="/dashboard">登录</a></p>
+            </div>
+            <table class="table table-striped" id="servers" hidden>
+                <thead>
+                    <tr>
+                        <th>状态</th>
+                        <th>名称</th>
+                        <th>平台</th>
+                        <th>位置</th>
+                        <th>在线时长</th>
+                        <th>网速(B/s) ↓|↑</th>
+                        <th>流量(B) ↓|↑</th>
+                        <th>CPU</th>
+                        <th>RAM</th>
+                        <th>硬盘</th>
+                    </tr>
+                </thead>
+                <tbody id="server-rows"></tbody>
+            </table>
+        </div>
+
+        <div class="page-section">
+            <div class="container">
+                <div class="row" id="server-panels"></div>
+            </div>
+        </div>
     </div>
 
-    <table class="table table-striped" id="servers" hidden>
-      <thead><tr>
-        <th>名称</th><th>状态</th><th>位置</th><th>系统</th><th>CPU</th><th>内存(用/总)</th>
-        <th>硬盘(用/总)</th><th>交换(用/总)</th><th>实时↓</th><th>实时↑</th>
-        <th>总量↓</th><th>总量↑</th><th>在线时长</th>
-      </tr></thead>
-      <tbody id="server-rows"></tbody>
-    </table>
-  </div>
-</div>
+    <div class="sidebar-container">
+        <ul>
+            <li id="sun"><i class="fas fa-sun" title="亮色模式"></i><span>亮色模式</span></li>
+            <li id="moon"><i class="fas fa-moon" title="暗色模式"></i><span>暗色模式</span></li>
+        </ul>
+    </div>
 
-<footer style="text-align:center;padding:2em 0 3em">
-  Powered by <a href="https://nezha.wiki" target="_blank" rel="noopener">Nezha</a> · Theme: Hotaru（哪吒 v0 经典主题的 v2 移植版）· <span id="footer-time"></span>
-</footer>
+    <footer>
+        <p style="text-align:center;padding: 15px;"><span id="footer-count"></span> · Powered by <a href="https://github.com/nezhahq/nezha" target="_blank" rel="noopener">哪吒监控 · v2.13.0</a>
+            · Theme: Hotaru（哪吒 v0 经典主题的 v2 移植版） · <a href="/dashboard">管理后台</a>
+        </p>
+    </footer>
 
-<script src="js/main.js?v20261231"></script>
+    <div id="errbox" style="white-space:pre-wrap;color:#c00;font-family:monospace;background:#fff;border:2px solid #c00;padding:8px;position:relative;z-index:9999"></div>
+<script>
+window.addEventListener("error", function (e) {
+    var d = document.getElementById("errbox");
+    if (d) d.textContent += "[ERR] " + String(e.message) + " @ " + (e.filename || "") + ":" + (e.lineno || 0) + "\n";
+});
+</script>
+<script src="js/main.js?v0212"></script>
 </body>
+
 </html>
